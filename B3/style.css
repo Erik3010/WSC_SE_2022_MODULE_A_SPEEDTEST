@@ -51,10 +51,6 @@ img {
   border-radius: 0.35rem;
 }
 
-.image {
-  counter-increment: counter 1;
-}
-
 .image:nth-child(n+10) {
   counter-increment: hiddenImage 1;
 }
