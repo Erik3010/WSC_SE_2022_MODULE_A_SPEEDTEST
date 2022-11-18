@@ -55,18 +55,6 @@ img {
   counter-increment: counter 1;
 }
 
-/* .image:nth-child(9):after {
-  content: "+ " counter(hiddenImage);
-  position: absolute;
-  inset: 0;
-  background: rgba(0,0,0,0.5);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
-} */
-
 .image:nth-child(n+10) {
   counter-increment: hiddenImage 1;
 }
@@ -75,7 +63,7 @@ img {
   margin-top: 1.5rem;
 }
 
-.image-overlay::after {
+.image:nth-child(10) ~ .image-overlay::after {
   content: "+ " counter(hiddenImage);
   position: absolute;
   width: 8rem;
