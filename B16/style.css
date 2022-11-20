@@ -3,13 +3,49 @@
   padding: 0;
   box-sizing: border-box;
   outline: none;
+  font-family: "Segoe UI", "Arial", sans-serif;
 }
 
 html,
 body {
   min-height: 100%;
   height: 100%;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+#app {
+  width: 100%;
+}
+
+.marquee-container {
+  overflow: hidden;
+  width: 100%;
+  height: 22px;
+  position: relative;
+}
+
+.marquee {
+  position: absolute;
+  display: block;
+  width: 200%;
+  animation: move 5s linear infinite;
+  display: flex;
+}
+
+.marquee span {
+  display: block;
+  width: 50%;
+}
+
+@keyframes move {
+  from {
+    /* left: 100%; */
+    left: 0;
+  }
+  to {
+    left: -100%;
+  }
 }
