@@ -1,0 +1,51 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+:root {
+  --percent: 65%;
+}
+
+html,
+body {
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart {
+  border-radius: 50%;
+  width: 500px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.chart::before {
+  content: "";
+  background: conic-gradient(#5261d6 0% var(--percent), #bcbcbc 0% 100%);
+  position: absolute;
+  inset: 0;
+}
+
+.inner-circle {
+  background: #fff;
+  border-radius: 50%;
+  width: 450px;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  z-index: 2;
+}
