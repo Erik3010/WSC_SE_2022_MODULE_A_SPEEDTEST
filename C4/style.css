@@ -1,0 +1,25 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  line-height: 1.7;
+}
+
+#app {
+  padding: 1rem;
+}
+
+#content {
+  margin: 1rem 0;
+}
+
+#content > p + p {
+  margin-top: .75rem;
+}
+
+mark {
+  background: yellow;
+  color: red;
+}
