@@ -1,33 +1,30 @@
 const spotlightContainer = document.querySelector(".spotlight-container");
 const spotlight = document.querySelector(".spotlight");
-const scaleFactor = 5;
+const scaleFactor = 15;
+let spotlightSize = 100;
 
-const moveSpotlight = ({ y, x }) => {
-  const { top, left } = spotlightContainer.getBoundingClientRect();
-  const { width, height } = spotlight.getBoundingClientRect();
+const updateSpotlight = ({ y, x }) => {
+  const { top, left, width, height } =
+    spotlightContainer.getBoundingClientRect();
 
-  const newX = x - left;
-  const newY = y - top;
+  const newX = ((x - left) / width) * 100;
+  const newY = ((y - top) / height) * 100;
 
-  spotlight.style.top = `${newY - height / 2}px`;
-  spotlight.style.left = `${newX - width / 2}px`;
+  spotlight.style.backgroundImage = `radial-gradient(circle at ${newX}% ${newY}%, transparent 5px, rgba(0,0,0,0.85) ${spotlightSize}px)`;
 };
 
 spotlightContainer.addEventListener("mousemove", (event) => {
   const { clientX, clientY } = event;
-  moveSpotlight({ x: clientX, y: clientY });
+
+  updateSpotlight({ x: clientX, y: clientY });
 });
 
 spotlightContainer.addEventListener("wheel", (event) => {
   const { deltaY, clientY, clientX } = event;
-
   const direction = Math.sign(deltaY);
 
-  const { width } = spotlight.getBoundingClientRect();
-  if (direction === -1 && width <= 10) return;
+  if (direction === -1 && spotlightSize <= 10) return;
+  spotlightSize += scaleFactor * direction;
 
-  const newWidth = width + direction * scaleFactor;
-  spotlight.style.width = `${newWidth}px`;
-
-  moveSpotlight({ x: clientX, y: clientY });
+  updateSpotlight({ x: clientX, y: clientY });
 });

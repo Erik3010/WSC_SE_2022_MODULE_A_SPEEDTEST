@@ -24,17 +24,16 @@ img {
   width: 500px;
   height: 500px;
   position: relative;
+  background-image: url("./image.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden
 }
 
 .spotlight {
-  background: #fff;
-  border-radius: 50%;
-  width: 100px;
-  aspect-ratio: 1;
+  background-image: radial-gradient(circle, transparent 5px, rgba(0,0,0,0.85) 100px);
   position: absolute;
-  transform-origin: center;
-  /* top: 0;
-  left: 0; */
+  inset: 0;
 }
 
 .hidden {
