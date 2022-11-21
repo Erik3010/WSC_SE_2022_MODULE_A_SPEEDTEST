@@ -1,33 +1,33 @@
 const btnRender = document.querySelector(".btn-render");
 const contentEl = document.querySelector("#content");
-const paragraphEls = contentEl.querySelectorAll("*");
+const paragraphEls = [...contentEl.querySelectorAll("*")];
 
 const newLineSeparator = "\n\n";
 
-const markedText = [];
+const historyMarked = [];
 
-const highlightText = (els, startAtIndex, text, highlightText, start, end) => {
-  const textArr = highlightText.split(newLineSeparator);
+const highlightText = ({ start, end, texts, paragraphIndex, markedText }) => {
+  const textArr = markedText.split(newLineSeparator);
 
-  const texts = [];
-  for (const [index, txt] of textArr.entries()) {
-    const currentText = els[index + startAtIndex].textContent;
+  const result = [];
+  for (const [index, text] of textArr.entries()) {
+    const currentText = texts[index + paragraphIndex];
 
     const startIndex = index === 0 ? start : 0;
     const trailingIndex =
-      index === textArr.length - 1 ? end : start + txt.length;
+      index === textArr.length - 1 ? end : start + text.length;
 
     const leading = currentText.substring(0, startIndex);
-    const markedText = currentText.substring(startIndex, trailingIndex);
+    const highlightText = currentText.substring(startIndex, trailingIndex);
     const trailing = currentText.substring(trailingIndex);
 
-    const newText = `${leading}<mark>${markedText}</mark>${trailing}`;
-    paragraphEls[index + startAtIndex].innerHTML = newText;
+    const newText = `${leading}<mark data-start="${startIndex}">${highlightText}</mark>${trailing}`;
+    paragraphEls[index + paragraphIndex].innerHTML = newText;
 
-    texts.push(newText);
+    result.push({ paragraph: index + paragraphIndex, text: newText });
   }
 
-  return texts;
+  return result;
 };
 
 btnRender.addEventListener("click", () => {
@@ -36,32 +36,43 @@ btnRender.addEventListener("click", () => {
 
   if (selection.baseNode === null) return;
 
-  // console.log(selection, selectionText.split(newLineSeparator));
-  for (const [index, paragraphEl] of paragraphEls.entries()) {
-    const text = paragraphEl.textContent;
+  console.log(contentEl.innerHTML);
+  // console.log(selection);
+  return;
 
-    const currentSelectedNode = selection.baseNode.parentElement;
-    if (currentSelectedNode === paragraphEl) {
-      const newText = highlightText(
-        paragraphEls,
-        index,
-        text,
-        selectionText,
-        selection.baseOffset,
-        selection.focusOffset
-      );
-      console.log(newText);
-      // paragraphEl.innerHTML = newText;
+  for (const [index, paragraphEl] of paragraphEls.entries()) {
+    const baseNode = selection.baseNode.parentElement;
+    const focusNode = selection.focusNode.parentElement;
+    const prevSibling = selection.baseNode.previousSibling;
+
+    const baseNodeIndex = paragraphEls.indexOf(baseNode);
+    const focusNodeIndex = paragraphEls.indexOf(focusNode);
+    const map = {
+      [baseNodeIndex]: baseNode,
+      [focusNodeIndex]: focusNode,
+    };
+
+    const currentSelectedNode = map[Math.min(baseNodeIndex, focusNodeIndex)];
+    if (currentSelectedNode !== paragraphEl) continue;
+
+    const { startOffset: start, endOffset: end } = selection.getRangeAt(0);
+    let additionalStartIndex = 0;
+    if (prevSibling !== null) {
+      const siblingStart = Number(prevSibling.getAttribute("data-start"));
+      additionalStartIndex = siblingStart + prevSibling.textContent.length;
     }
+
+    const newText = highlightText({
+      start: start + additionalStartIndex,
+      end: end + additionalStartIndex,
+      texts: paragraphEls.map((el) => el.textContent),
+      paragraphIndex: index,
+      markedText: selectionText,
+    });
+
     // console.log(newText);
 
-    // console.log(
-    //   selection.baseNode.parentElement === paragraphEl,
-    //   index,
-    //   paragraphEl
-    // );
-
-    markedText.push({
+    historyMarked.push({
       paragraph: index,
       text: selectionText,
       start: selection.baseOffset,
@@ -69,5 +80,5 @@ btnRender.addEventListener("click", () => {
     });
   }
 
-  // console.log(getSelection());
+  getSelection().empty();
 });
