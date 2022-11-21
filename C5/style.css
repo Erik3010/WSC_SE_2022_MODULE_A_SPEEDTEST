@@ -1,0 +1,25 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  line-height: 1.5;
+}
+
+#app {
+  padding: 1rem;
+}
+
+h2 {
+  margin-bottom: .5rem;
+}
+
+#color,
+#btn-convert {
+  padding: .25rem .5rem;
+}
+
+#result-container {
+  margin-top:1rem;
+}

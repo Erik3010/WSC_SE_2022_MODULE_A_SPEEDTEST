@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <h2>Input your color</h2>
+        <input type="text" name="color" id="color">
+        <button id="btn-convert">Convert</button>
+
+        <div id="result-container">
+            <h4>Result</h4>
+            <div id="success-result" style="display: none">
+                <p>The color type is: <span id="color-type"></span></p>
+                <p>HEX value: <span id="color-hex"></span></p>
+                <p>RGB value: <span id="color-rgb"></span></p>
+            </div>
+            <div id="error-result">
+                Error
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
