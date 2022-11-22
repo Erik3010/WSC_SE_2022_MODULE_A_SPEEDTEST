@@ -29,86 +29,12 @@ class Fireworks {
     this.ctx.fill();
     this.ctx.closePath();
 
-    // // const gradient = this.ctx.createLinearGradient(100, 100, 200, 105);
-    // // gradient.addColorStop(0, "rgba(0,0,0,0)");
-    // // gradient.addColorStop(0.5, "rgba(255,255,255,0.5)");
-    // // gradient.addColorStop(1, "rgba(0,0,0,0)");
-    // const gradient = this.ctx.createRadialGradient(100, 100, 0, 100, 100, 50);
-    // gradient.addColorStop(0, "rgba(255,255,255,1)");
-    // gradient.addColorStop(1, "rgba(0,0,0,0)");
-    // // this.ctx.beginPath();
-    // // this.ctx.moveTo(100, 100);
-    // // this.ctx.lineTo(150, 100);
-    // // this.ctx.strokeStyle = gradient;
-    // // this.ctx.lineWidth = 3;
-    // // this.ctx.stroke();
-    // // this.ctx.closePath();
-
-    // this.ctx.beginPath();
-    // this.ctx.moveTo(-100, 100);
-    // this.ctx.lineTo(150, 100);
-    // this.ctx.strokeStyle = gradient;
-    // this.ctx.lineWidth = 3;
-    // this.ctx.stroke();
-    // this.ctx.closePath();
-
-    // asdasd
-    // this.ctx.save();
-    // this.ctx.translate(100, 100);
-    // const gradient = this.ctx.createRadialGradient(0, 0, 0, 0, 0, 30);
-    // gradient.addColorStop(0, "rgba(255,255,255,1)");
-    // gradient.addColorStop(1, "rgba(0,0,0,0)");
-
-    // this.ctx.beginPath();
-    // this.ctx.moveTo(0, 0);
-    // this.ctx.lineTo(50, 0);
-    // this.ctx.strokeStyle = gradient;
-    // this.ctx.lineWidth = 3;
-    // this.ctx.stroke();
-    // this.ctx.closePath();
-    // this.ctx.restore();
-
-    let x1 = 100;
-    let y1 = 100;
-    let a = (2 * Math.PI) / 4;
-    let radius = 50;
-    const gradient = this.ctx.createRadialGradient(x1, y1, 0, x1, y1, 30);
-    gradient.addColorStop(0, "rgba(255,255,255,1)");
-    gradient.addColorStop(1, "rgba(0,0,0,0)");
-    for (let i = 0; i < 4; i++) {
-      let xx = Math.cos(a * i);
-      let yy = Math.sin(a * i);
-
-      this.ctx.beginPath();
-      this.ctx.moveTo(x1, y1);
-      this.ctx.lineTo(x1 + xx * radius, y1 + yy * radius);
-      //   this.ctx.strokeStyle = "#fff";
-      this.ctx.strokeStyle = gradient;
-      this.ctx.lineWidth = 3;
-      this.ctx.stroke();
-      this.ctx.closePath();
-    }
-
-    this.ctx.beginPath();
-    this.ctx.arc(x1, y1, 3, 0, 2 * Math.PI);
-    this.ctx.fillStyle = "rgba(255,255,255,0.7)";
-    this.ctx.fill();
-    this.ctx.closePath();
-
-    // this.ctx.beginPath();
-    // this.ctx.moveTo(100, 100);
-    // this.ctx.lineTo(150, 100);
-    // this.ctx.strokeStyle = gradient;
-    // this.ctx.lineWidth = 3;
-    // this.ctx.stroke();
-    // this.ctx.closePath();
-
-    // this.fireworks.forEach((firework, index) => {
-    //   firework.draw();
-    //   if (firework.radius <= 0) {
-    //     this.fireworks.splice(index, 1);
-    //   }
-    // });
+    this.fireworks.forEach((firework, index) => {
+      firework.draw();
+      if (firework.radius <= 0) {
+        this.fireworks.splice(index, 1);
+      }
+    });
   }
   render() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -130,6 +56,7 @@ class Firework {
     this.segment = 8;
 
     this.radius = random(20, 30);
+    this.alpha = 1;
 
     this.init();
   }
@@ -158,7 +85,47 @@ class Firework {
       this.ctx.stroke();
     });
 
+    this.drawStar();
+
     this.update();
+  }
+  getGradient() {
+    const gradientParams = [this.x, this.y, 0, this.x, this.y, 30];
+    const gradient = this.ctx.createRadialGradient(...gradientParams);
+    gradient.addColorStop(0, "rgba(255,255,255,1)");
+    gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+    return gradient;
+  }
+  drawStar() {
+    const side = 4;
+    const angle = (2 * Math.PI) / side;
+
+    this.ctx.save();
+    this.ctx.globalAlpha = this.alpha;
+
+    let radius = 50;
+    for (let i = 0; i < side; i++) {
+      let endX = Math.cos(angle * i) * radius;
+      let endY = Math.sin(angle * i) * radius;
+
+      this.ctx.beginPath();
+      this.ctx.moveTo(this.x, this.y);
+      this.ctx.lineTo(this.x + endX, this.y + endY);
+      //   this.ctx.strokeStyle = "#fff";
+      this.ctx.strokeStyle = this.getGradient();
+      this.ctx.lineWidth = 3;
+      this.ctx.stroke();
+      this.ctx.closePath();
+    }
+
+    this.ctx.beginPath();
+    this.ctx.arc(this.x, this.y, 3, 0, 2 * Math.PI);
+    this.ctx.fillStyle = "rgba(255,255,255,0.7)";
+    this.ctx.fill();
+    this.ctx.closePath();
+
+    this.ctx.restore();
   }
   update() {
     this.particles.forEach((particle) => {
@@ -167,6 +134,7 @@ class Firework {
     });
 
     this.radius -= 0.5;
+    this.alpha = Math.max(0, this.alpha - 0.02);
   }
 }
 
