@@ -36,9 +36,9 @@ btnRender.addEventListener("click", () => {
 
   if (selection.baseNode === null) return;
 
-  console.log(contentEl.innerHTML);
+  // console.log(contentEl.innerHTML);
   // console.log(selection);
-  return;
+  // return;
 
   for (const [index, paragraphEl] of paragraphEls.entries()) {
     const baseNode = selection.baseNode.parentElement;

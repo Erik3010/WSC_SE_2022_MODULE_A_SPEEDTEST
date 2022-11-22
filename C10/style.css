@@ -1,0 +1,35 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+textarea {
+  padding: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  border: 1px solid #cccc;
+  font-size: 14px;
+  resize: horizontal;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.temp-el {
+  font-size: 14px;
+  white-space: pre;
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+}
