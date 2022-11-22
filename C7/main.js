@@ -19,7 +19,6 @@ class RainbowTrail {
     this.ctx = this.canvas.getContext("2d");
 
     this.particles = [];
-    this.maxParticles = 20;
 
     this.isMouseInCanvas = false;
     this.mouse = { x: 0, y: 0 };
@@ -49,7 +48,7 @@ class RainbowTrail {
       }
     });
   }
-  render() {
+  render(timestamp) {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.draw();
@@ -65,14 +64,8 @@ class RainbowTrail {
       );
     }
 
-    // // console.log(this.particles);
-    // if (this.particles.length > this.maxParticles) {
-    //   this.particles.shift();
-    //   // this.particles.slice(1);
-    // }
-
-    // requestAnimationFrame(this.render.bind(this));
-    setTimeout(this.render.bind(this), 1000 / 60);
+    // setTimeout(this.render.bind(this), 1000 / 60)
+    requestAnimationFrame(this.render.bind(this));
   }
 }
 
