@@ -23,6 +23,7 @@ textarea {
   resize: horizontal;
   white-space: nowrap;
   overflow: hidden;
+  min-width: 50px;
 }
 
 .temp-el {
