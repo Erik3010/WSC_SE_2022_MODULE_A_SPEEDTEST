@@ -1,6 +1,16 @@
 const fileUpload = document.querySelector("#upload");
 const imagePreviewEl = document.querySelector(".image-preview");
 const magnifier = document.querySelector(".magnifier");
+const result = document.querySelector("#result");
+
+const zoom = 5;
+
+const generateMagnifierGrid = () => {
+  for (let i = 0; i < 13 * 13; i++) {
+    const div = document.createElement("div");
+    magnifier.appendChild(div);
+  }
+};
 
 fileUpload.addEventListener("change", (event) => {
   const [file] = event.target.files;
@@ -14,15 +24,14 @@ fileUpload.addEventListener("change", (event) => {
   imagePreviewEl.appendChild(image);
 });
 
-// imagePreviewEl.addEventListener("mouseover", () => {
-//   magnifier.style.display = "block";
-// });
+imagePreviewEl.addEventListener("mouseover", () => {
+  magnifier.style.visibility = "visible";
+});
 
-// imagePreviewEl.addEventListener("mouseleave", () => {
-//   magnifier.style.display = "none";
-// });
+imagePreviewEl.addEventListener("mouseleave", () => {
+  magnifier.style.visibility = "hidden";
+});
 
-const zoom = 2;
 imagePreviewEl.addEventListener("mousemove", (event) => {
   const image = imagePreviewEl.querySelector("img");
 
@@ -42,3 +51,27 @@ imagePreviewEl.addEventListener("mousemove", (event) => {
   const y = (offsetY * zoom - magnifierRect.height / 2) * -1;
   magnifier.style.backgroundPosition = `${x}px ${y}px`;
 });
+
+imagePreviewEl.addEventListener("click", (event) => {
+  const { offsetX, offsetY } = event;
+
+  const image = imagePreviewEl.querySelector("img");
+
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+
+  const ctx = canvas.getContext("2d");
+
+  ctx.drawImage(image, 0, 0, image.width, image.height);
+  // document.body.append(canvas);
+
+  const { data } = ctx.getImageData(offsetX, offsetY, 1, 1);
+  const [r, g, b] = data;
+
+  const colorString = `rgb(${r}, ${g}, ${b})`;
+  result.innerHTML = colorString;
+  result.style.background = colorString;
+});
+
+generateMagnifierGrid();

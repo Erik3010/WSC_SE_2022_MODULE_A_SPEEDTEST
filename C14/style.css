@@ -6,7 +6,8 @@
   font-family: "Segoe UI", "Arial", sans-serif;
 }
 
-html, body {
+html,
+body {
   min-height: 100%;
   height: 100%;
   display: flex;
@@ -32,5 +33,20 @@ img {
   border-radius: 50%;
   border: 2px solid #000;
   background-repeat: no-repeat;
+  display: grid;
+  grid-template-columns: repeat(13, 1fr);
+  grid-template-rows: repeat(13, 1fr);
+  overflow: hidden;
+  visibility: hidden;
   /* display: none; */
+}
+
+.magnifier > div {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(254, 254, 254, 0.5);
+}
+
+.magnifier > div:nth-child(85) {
+  border-color: red;
 }
