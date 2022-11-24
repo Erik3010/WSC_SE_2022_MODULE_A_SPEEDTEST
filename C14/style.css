@@ -38,15 +38,15 @@ img {
   grid-template-rows: repeat(13, 1fr);
   overflow: hidden;
   visibility: hidden;
-  /* display: none; */
 }
+
 
 .magnifier > div {
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(254, 254, 254, 0.5);
+  border: .1px solid rgba(254, 254, 254, 0.5);
 }
 
 .magnifier > div:nth-child(85) {
-  border-color: red;
+  border: 1px solid red;
 }
