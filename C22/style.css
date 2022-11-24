@@ -6,7 +6,9 @@
   font-family: "Segoe UI", "Arial", sans-serif;
 }
 
-html, body, #app {
+html,
+body,
+#app {
   height: 100%;
   min-height: 100%;
   width: 100%;
@@ -17,6 +19,7 @@ html, body, #app {
 
 #app {
   position: relative;
+  inset: 0;
 }
 
 .board {
@@ -27,8 +30,8 @@ html, body, #app {
 
 .list {
   background: #3f54b4;
-  padding: .75em 1rem;
-  border-radius: .2rem;
+  padding: 0.75em 1rem;
+  border-radius: 0.2rem;
 }
 
 .list-title {
@@ -43,26 +46,27 @@ html, body, #app {
 
 .card {
   background: #fff;
-  padding: .75rem;
-  border-radius: .2rem;
+  padding: 0.75rem;
+  border-radius: 0.2rem;
   cursor: pointer;
-  margin-bottom: .5rem;
+  margin-bottom: 0.5rem;
   max-width: 240px;
+  min-width: 238px;
 }
 
 .card-info {
   display: flex;
   justify-content: space-between;
-  font-size: .65rem;
-  margin-bottom: .65rem;
+  font-size: 0.65rem;
+  margin-bottom: 0.65rem;
 }
 
 .badge {
   color: #fff;
   background: #da3449;
-  padding: .15rem .45rem;
+  padding: 0.15rem 0.45rem;
   font-weight: 500;
-  border-radius: .15rem;
+  border-radius: 0.15rem;
   line-height: 1;
 }
 
@@ -76,10 +80,10 @@ html, body, #app {
 }
 
 .card-content {
-  font-size: .75rem;
+  font-size: 0.75rem;
   color: #747474;
   line-height: 1.5;
-  margin-top: .2rem;
+  margin-top: 0.2rem;
 }
 
 .card.dragging {

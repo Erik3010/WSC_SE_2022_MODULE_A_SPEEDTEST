@@ -3,7 +3,7 @@ const cards = [...document.querySelectorAll(".card")];
 let isMouseDown = false;
 
 let draggingCard = null;
-let hiddenCard = null;
+let selectedCard = null;
 
 const handleCardMouseDown = (event, card) => {
   const { clientX, clientY } = event;
@@ -11,17 +11,29 @@ const handleCardMouseDown = (event, card) => {
   isMouseDown = true;
 
   draggingCard = card.cloneNode(true);
-  hiddenCard = card;
+  selectedCard = card;
 
   card.style.visibility = "hidden";
 
   draggingCard.classList.add("dragging");
+
+  draggingCard.addEventListener("mouseup", () => {
+    isMouseDown = false;
+
+    draggingCard.remove();
+    draggingCard = null;
+
+    selectedCard.style.visibility = "visible";
+    selectedCard = null;
+  });
+
   document.body.appendChild(draggingCard);
 
   moveCard({ x: clientX, y: clientY });
 };
 const handleCardMouseMove = (event) => {
   if (!isMouseDown) return;
+  console.log(event.target);
 
   const { clientX, clientY } = event;
 
@@ -29,22 +41,12 @@ const handleCardMouseMove = (event) => {
 
   moveCard({ x: clientX, y: clientY });
 };
-const handleCardMouseUp = (event) => {
-  isMouseDown = false;
-
-  draggingCard.remove();
-  draggingCard = null;
-
-  hiddenCard.style.visibility = "visible";
-  hiddenCard = null;
-};
 
 cards.forEach((card) => {
   card.addEventListener("mousedown", (event) =>
     handleCardMouseDown(event, card)
   );
   window.addEventListener("mousemove", (event) => handleCardMouseMove(event));
-  window.addEventListener("mouseup", handleCardMouseUp);
 });
 
 const moveCard = ({ x, y }) => {
