@@ -1,9 +1,12 @@
+const lists = [...document.querySelectorAll(".list")];
 const cards = [...document.querySelectorAll(".card")];
 
 let isMouseDown = false;
 
 let draggingCard = null;
 let selectedCard = null;
+
+const isColliding = (a, b) => {};
 
 const handleCardMouseDown = (event, card) => {
   const { clientX, clientY } = event;
@@ -33,13 +36,16 @@ const handleCardMouseDown = (event, card) => {
 };
 const handleCardMouseMove = (event) => {
   if (!isMouseDown) return;
-  console.log(event.target);
 
   const { clientX, clientY } = event;
 
   document.body.style.overflow = "hidden";
 
   moveCard({ x: clientX, y: clientY });
+
+  lists.forEach((list) => {
+    const listRect = list.getBoundingClientRect();
+  });
 };
 
 cards.forEach((card) => {
