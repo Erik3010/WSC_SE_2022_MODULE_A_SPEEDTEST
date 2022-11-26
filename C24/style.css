@@ -1,0 +1,67 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  height: 100%;
+  width: 100%;
+  background: #3a3a3a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.piano {
+  background: #5f4930;
+  width: 500px;
+  height: 300px;
+  border-radius: 1rem;
+  padding: 2.5rem 2.5rem 0 2.5rem;
+}
+
+.note-container {
+  width: 100%;
+  height: 100%;
+  height: 300px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.note-container > .note + .note {
+  border-left: 1px solid #000;
+}
+
+.note {
+  border-radius: 0.5rem;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 0.75rem;
+}
+
+.note.active {
+  background: #ccc;
+}
+
+.note-container > .note + .note:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(-30px / 2);
+  background: #000;
+  width: 30px;
+  height: 150px;
+  border-bottom-left-radius: 0.25rem;
+  border-bottom-right-radius: 0.25rem;
+}

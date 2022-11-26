@@ -6,20 +6,29 @@ const activeTrack = document.querySelector(".active-track");
 const max = 1000;
 const min = 0;
 const step = 50;
+const totalStep = max / step;
+
+const { width: trackWidth } = mainTrack.getBoundingClientRect();
+const move = trackWidth / totalStep;
 
 const isMouseDown = { first: false, second: false };
 
-firstThumb.addEventListener("mousedown", (event) => {
-  isMouseDown.first = true;
-});
-secondThumb.addEventListener("mousedown", (event) => {
-  isMouseDown.second = true;
-});
+firstThumb.addEventListener("mousedown", () => (isMouseDown.first = true));
+secondThumb.addEventListener("mousedown", () => (isMouseDown.second = true));
 
 window.addEventListener("mouseup", () => {
   isMouseDown.first = false;
   isMouseDown.second = false;
 });
+
+const updateActiveTrack = () => {
+  const { left } = mainTrack.getBoundingClientRect();
+  const firstThumbRect = firstThumb.getBoundingClientRect();
+  const secondThumbRect = secondThumb.getBoundingClientRect();
+
+  activeTrack.style.left = firstThumbRect.left - left + "px";
+  activeTrack.style.width = secondThumbRect.right - firstThumbRect.left + "px";
+};
 
 window.addEventListener("mousemove", (event) => {
   if (!Object.values(isMouseDown).filter(Boolean).length) return;
@@ -29,33 +38,39 @@ window.addEventListener("mousemove", (event) => {
   const thumb = isMouseDown.first ? firstThumb : secondThumb;
   const opposite = isMouseDown.first ? secondThumb : firstThumb;
 
-  const { width, left } = mainTrack.getBoundingClientRect();
-  const oppositeThumb = opposite.getBoundingClientRect();
-
-  const totalStep = max / step;
-  const move = width / totalStep;
+  const { left } = mainTrack.getBoundingClientRect();
+  const oppositeThumbRect = opposite.getBoundingClientRect();
 
   let x, selector;
   if (isMouseDown.first) {
     selector = ".left";
-    x = Math.max(min, Math.min(oppositeThumb.left - left, clientX - left));
+    x = Math.max(min, Math.min(oppositeThumbRect.left - left, clientX - left));
   } else {
     selector = ".right";
-    x = Math.max(oppositeThumb.right - left, Math.min(width, clientX - left));
+    x = Math.max(
+      oppositeThumbRect.right - left,
+      Math.min(trackWidth, clientX - left)
+    );
   }
-  //   const x = Math.max(min, Math.min(width, clientX - left));
 
-  const multiplication = Math.round(x / move);
+  const position = Math.round(x / move);
+  thumb.style.left = `${position * move}px`;
 
-  thumb.style.left = `${multiplication * move}px`;
+  document.querySelector(selector).innerHTML = `$ ${position * 50}`;
 
-  document.querySelector(selector).innerHTML = "$ " + multiplication * 50;
-
-  activeTrack.style.left =
-    firstThumb.getBoundingClientRect().left - left + "px";
-
-  activeTrack.style.width =
-    secondThumb.getBoundingClientRect().right -
-    firstThumb.getBoundingClientRect().left +
-    "px";
+  updateActiveTrack();
 });
+
+const setInitialTrack = (firstValue, secondValue) => {
+  const firstValuePos = (firstValue / max) * trackWidth;
+  const secondValuePos = (secondValue / max) * trackWidth;
+
+  firstThumb.style.left = `${firstValuePos}px`;
+  secondThumb.style.left = `${secondValuePos}px`;
+
+  updateActiveTrack();
+
+  document.querySelector(".left").innerHTML = `$ ${firstValue}`;
+  document.querySelector(".right").innerHTML = `$ ${secondValue}`;
+};
+setInitialTrack(400, 600);
