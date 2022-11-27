@@ -1,0 +1,50 @@
+[
+    {
+        "rating": 3,
+        "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ea, et ipsum sit distinctio necessitatibus repellat non asperiores provident ipsa! Autem!",
+        "author_name": "John",
+        "is_published": true,
+        "is_certified": true,
+        "created_at": "2022-11-05"
+    },
+    {
+        "rating": 5,
+        "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit.",
+        "author_name": "Doe",
+        "is_published": true,
+        "is_certified": false,
+        "created_at": "2022-11-03"
+    },
+    {
+        "rating": 2,
+        "description": "Repellat non asperiores provident ipsa! Autem!",
+        "author_name": "Anna",
+        "is_published": true,
+        "is_certified": false,
+        "created_at": "2022-11-08"
+    },
+    {
+        "rating": 5,
+        "description": "Lorem ipsum Autem!",
+        "author_name": "Chloe",
+        "is_published": true,
+        "is_certified": true,
+        "created_at": "2022-11-15"
+    },
+    {
+        "rating": 1,
+        "description": "Asperiores provident ipsa! Autem!",
+        "author_name": "Emily",
+        "is_published": true,
+        "is_certified": false,
+        "created_at": "2022-11-01"
+    },
+    {
+        "rating": 2,
+        "description": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ea, et ipsum sit distinctio necessitatibus repellat non asperiores provident ipsa! Autem!",
+        "author_name": "Lisa",
+        "is_published": false,
+        "is_certified": true,
+        "created_at": "2022-11-07"
+    }
+]

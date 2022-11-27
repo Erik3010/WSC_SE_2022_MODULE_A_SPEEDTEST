@@ -1,0 +1,48 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Segoe UI", "Arial", sans-serif;
+  line-height: 1.5;
+}
+
+#app {
+  padding: 1rem;
+}
+
+#app h1 {
+  margin-bottom: 0.5rem;
+}
+
+.review-lists > .review + .review {
+  border-top: 1px solid #ccc;
+}
+
+.review {
+  padding: 0.75rem 0;
+}
+
+.review-header {
+  display: flex;
+}
+
+.review-name {
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+
+.badge {
+  font-size: 0.65rem;
+  border: 1px solid #ffc107;
+  border-radius: 20px;
+  padding: 0.25rem 0.5rem;
+  color: #ffc107;
+  font-weight: 500;
+}
+
+.review-description {
+  color: #7e7d7d;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
