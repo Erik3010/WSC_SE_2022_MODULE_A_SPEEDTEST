@@ -1,6 +1,6 @@
 <?php
 
-if (isset($_GET['submit'])) {
+if (isset($_GET['date1']) && isset($_GET['date2'])) {
     $date1 = $_GET['date1'];
     $date2 = $_GET['date2'];
 
@@ -34,9 +34,9 @@ if (isset($_GET['submit'])) {
                 <label for="date2">End</label>
                 <input type="date" name="date2" id="date2" value="<?= @$_GET['date2'] ?? '' ?>">
             </div>
-            <button type="submit" name="submit" value="submit">Submit</button>
+            <button type="submit">Submit</button>
         </form>
-        <?php if ($diff) : ?>
+        <?php if (@$diff) : ?>
             <p>Output: <?= $diff ?></p>
         <?php endif ?>
     </div>
