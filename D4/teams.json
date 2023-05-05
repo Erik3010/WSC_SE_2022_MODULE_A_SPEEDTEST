@@ -1,0 +1,464 @@
+[
+  {
+    "id": 1,
+    "name": "Albirex Niigata S",
+    "code": "Albirex",
+    "logo": "albirex-niigata-s/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 2,
+    "name": "Hougang United FC",
+    "code": "Hougang",
+    "logo": "hougang-united-fc/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 3,
+    "name": "Tampines Rovers FC",
+    "code": "Tampines",
+    "logo": "tampines-rovers-fc/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 4,
+    "name": "Tanjong Pagar United FC",
+    "code": "Tanjong",
+    "logo": "tanjong-pagar-united-fc/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 5,
+    "name": "Balestier Khalsa FC",
+    "code": "Balestier",
+    "logo": "balestier-khalsa-fc/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 6,
+    "name": "Home United FC",
+    "code": "Home",
+    "logo": "home-united-fc/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 7,
+    "name": "Young Lions",
+    "code": "Young",
+    "logo": "young-lions/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 8,
+    "name": "Geylang International FC",
+    "code": "Geylang",
+    "logo": "geylang-international-fc/logo.png",
+    "country_id": "3"
+  },
+  {
+    "id": 9,
+    "name": "Selangor",
+    "code": "Selangor",
+    "logo": "selangor/logo.png",
+    "country_id": "9"
+  },
+  {
+    "id": 10,
+    "name": "Kuala Lumpur FA",
+    "code": "Kuala",
+    "logo": "kuala-lumpur-fa/logo.png",
+    "country_id": "9"
+  },
+  {
+    "id": 11,
+    "name": "Negeri Sembilan FA",
+    "code": "Negeri",
+    "logo": "negeri-sembilan-fa/logo.png",
+    "country_id": "9"
+  },
+  {
+    "id": 12,
+    "name": "Kedah",
+    "code": "Kedah",
+    "logo": "kedah/logo.png",
+    "country_id": "9"
+  },
+  {
+    "id": 13,
+    "name": "Selangor United FC",
+    "code": "Selangor",
+    "logo": "selangor-united-fc/logo.png",
+    "country_id": "9"
+  },
+  {
+    "id": 14,
+    "name": "UiTM",
+    "code": "UiTM",
+    "logo": "uitm/logo.png",
+    "country_id": "9"
+  },
+  {
+    "id": 15,
+    "name": "MISC",
+    "code": "MISC",
+    "logo": "misc/logo.png",
+    "country_id": "9"
+  },
+  {
+    "id": 16,
+    "name": "PSM",
+    "code": "PSM",
+    "logo": "psm/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 17,
+    "name": "Persib",
+    "code": "Persib",
+    "logo": "persib/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 18,
+    "name": "Persija",
+    "code": "Persija",
+    "logo": "persija/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 19,
+    "name": "Borneo FC",
+    "code": "Borneo",
+    "logo": "borneo-fc/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 20,
+    "name": "Madura United FC",
+    "code": "Madura",
+    "logo": "madura-united-fc/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 21,
+    "name": "Bali United Pusam FC",
+    "code": "Bali",
+    "logo": "bali-united-pusam-fc/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 22,
+    "name": "Bhayangkara",
+    "code": "Bhayangkara",
+    "logo": "bhayangkara/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 23,
+    "name": "Persebaya Surabaya",
+    "code": "Persebaya",
+    "logo": "persebaya-surabaya/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 24,
+    "name": "Persita",
+    "code": "Persita",
+    "logo": "persita/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 25,
+    "name": "Persis Solo",
+    "code": "Persis",
+    "logo": "persis-solo/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 26,
+    "name": "PS TNI",
+    "code": "PS",
+    "logo": "ps-tni/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 27,
+    "name": "PSIS Semarang",
+    "code": "PSIS",
+    "logo": "psis-semarang/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 28,
+    "name": "Arema FC",
+    "code": "Arema",
+    "logo": "arema-fc/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 29,
+    "name": "Dewa United FC",
+    "code": "Dewa",
+    "logo": "dewa-united-fc/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 30,
+    "name": "Persik Kediri",
+    "code": "Persik",
+    "logo": "persik-kediri/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 31,
+    "name": "Barito Putera",
+    "code": "Barito",
+    "logo": "barito-putera/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 32,
+    "name": "PSS Sleman",
+    "code": "PSS",
+    "logo": "pss-sleman/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 33,
+    "name": "Cilegon United FC",
+    "code": "Cilegon",
+    "logo": "cilegon-united-fc/logo.png",
+    "country_id": "1"
+  },
+  {
+    "id": 34,
+    "name": "SQC Binh Dinh",
+    "code": "SQC",
+    "logo": "sqc-binh-dinh/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 35,
+    "name": "Ha Noi FC",
+    "code": "Ha",
+    "logo": "ha-noi-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 36,
+    "name": "FLC Thanh Hoa",
+    "code": "FLC",
+    "logo": "flc-thanh-hoa/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 37,
+    "name": "DPM Nam Dinh FC",
+    "code": "DPM",
+    "logo": "dpm-nam-dinh-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 38,
+    "name": "Viettel FC",
+    "code": "Viettel",
+    "logo": "viettel-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 39,
+    "name": "Hà Nội B",
+    "code": "Hà",
+    "logo": "ha-noi-b/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 40,
+    "name": "Hai Phong FC",
+    "code": "Hai",
+    "logo": "hai-phong-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 41,
+    "name": "Công An Nhân Dân",
+    "code": "Công",
+    "logo": "cong-an-nhan-dan/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 42,
+    "name": "Hoang Anh Gia Lai",
+    "code": "Hoang",
+    "logo": "hoang-anh-gia-lai/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 43,
+    "name": "Song Lam Nghe An",
+    "code": "Song",
+    "logo": "song-lam-nghe-an/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 44,
+    "name": "Sanna Khánh Hòa BVN FC",
+    "code": "Sanna",
+    "logo": "sanna-khanh-hoa-bvn-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 45,
+    "name": "Ho Chi Minh City FC",
+    "code": "Ho",
+    "logo": "ho-chi-minh-city-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 46,
+    "name": "Becamex Binh Duong FC",
+    "code": "Becamex",
+    "logo": "becamex-binh-duong-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 47,
+    "name": "SHB Da Nang FC",
+    "code": "SHB",
+    "logo": "shb-da-nang-fc/logo.png",
+    "country_id": "4"
+  },
+  {
+    "id": 48,
+    "name": "Buriram United FC",
+    "code": "Buriram",
+    "logo": "buriram-united-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 49,
+    "name": "Bangkok United FC",
+    "code": "Bangkok",
+    "logo": "bangkok-united-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 50,
+    "name": "Chonburi FC",
+    "code": "Chonburi",
+    "logo": "chonburi-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 51,
+    "name": "Port FC",
+    "code": "Port",
+    "logo": "port-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 52,
+    "name": "Muang Thong United",
+    "code": "Muang",
+    "logo": "muang-thong-united/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 53,
+    "name": "Ratchaburi Mitr Phol FC",
+    "code": "Ratchaburi",
+    "logo": "ratchaburi-mitr-phol-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 54,
+    "name": "Chiangrai United FC",
+    "code": "Chiangrai",
+    "logo": "chiangrai-united-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 55,
+    "name": "Bangkok Glass FC",
+    "code": "Bangkok",
+    "logo": "bangkok-glass-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 56,
+    "name": "BEC Tero Sasana FC",
+    "code": "BEC",
+    "logo": "bec-tero-sasana-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 57,
+    "name": "Khon Kaen United FC",
+    "code": "Khon",
+    "logo": "khon-kaen-united-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 58,
+    "name": "Sukhothai FC",
+    "code": "Sukhothai",
+    "logo": "sukhothai-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 59,
+    "name": "Nakhon Ratchasima FC",
+    "code": "Nakhon",
+    "logo": "nakhon-ratchasima-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 60,
+    "name": "Prachuap FC",
+    "code": "Prachuap",
+    "logo": "prachuap-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 61,
+    "name": "Lamphun Warrior FC",
+    "code": "Lamphun",
+    "logo": "lamphun-warrior-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 62,
+    "name": "Nong Bua Pitchaya FC",
+    "code": "Nong",
+    "logo": "nong-bua-pitchaya-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 63,
+    "name": "Lampang FC",
+    "code": "Lampang",
+    "logo": "lampang-fc/logo.png",
+    "country_id": "2"
+  },
+  {
+    "id": 64,
+    "name": "Kaya FC",
+    "code": "Kaya",
+    "logo": "kaya-fc/logo.png",
+    "country_id": "10"
+  },
+  {
+    "id": 65,
+    "name": "Boeung Ket FC",
+    "code": "Boeung",
+    "logo": "boeung-ket-fc/logo.png",
+    "country_id": "5"
+  },
+  {
+    "id": 66,
+    "name": "Boeung Ket FC",
+    "code": "Boeung",
+    "logo": "boeung-ket-fc/logo.png",
+    "country_id": "5"
+  }
+]

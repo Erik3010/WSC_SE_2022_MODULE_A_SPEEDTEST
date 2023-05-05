@@ -1,0 +1,67 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Arial",  sans-serif;
+  line-height: 1.5;
+}
+
+header {
+  position: fixed;
+  height: 80px;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  background: #fff;
+}
+
+.app {
+  padding: 8rem 2rem 5rem;
+}
+
+.container {
+  width: 720px;
+  margin: auto;
+}
+
+.container > hr {
+  margin: .75rem 0 2.5rem;
+}
+
+.container > p {
+  color: #8e8e8e;
+  font-size: .875rem;
+}
+
+.team-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  border-radius: .5rem;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.card:hover {
+  background: #eeeeee;
+}
+
+.card-logo {
+  margin-bottom: 1.5rem;
+}
+
+small {
+  color: #8e8e8e;
+  display: block;
+}
