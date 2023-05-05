@@ -62,6 +62,7 @@ header {
 }
 
 small {
+  text-transform: uppercase;
   color: #8e8e8e;
   display: block;
 }
