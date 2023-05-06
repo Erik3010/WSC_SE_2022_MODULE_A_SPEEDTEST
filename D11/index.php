@@ -12,7 +12,6 @@ class BarChart
     public $height = 400;
 
     public $canvas;
-
     public $colors = [];
 
     public function __construct($data)
