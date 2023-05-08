@@ -8,11 +8,13 @@ class BarChart
     public $y_label = [];
     public $highest_value = 0;
 
-    public $width = 700;
+    public $width = 600;
     public $height = 400;
 
     public $canvas;
     public $colors = [];
+
+    public $padding = ['x' => 40, 'y' => 50];
 
     public function __construct($data)
     {
@@ -50,7 +52,6 @@ class BarChart
         unset($color_name[array_search('white', $color_name)]);
         unset($color_name[array_search('black', $color_name)]);
 
-
         shuffle($color_name);
 
         return $this->colors[$color_name[0]];
@@ -68,17 +69,79 @@ class BarChart
         $this->y_label = range(0, $step * BarChart::Y_LABEL_COUNT, $step);
     }
 
+    public function getChartAreaHeight()
+    {
+        return $this->height - ($this->padding['y'] * 2);
+    }
+
+    public function getChartAreaWidth()
+    {
+        return $this->width - ($this->padding['x'] * 2);
+    }
+
+    public function getCanvasBottom()
+    {
+        return $this->height - $this->padding['y'];
+    }
+
     public function render()
     {
         $max_y_position = max($this->y_label);
-        $width = 80;
+        $width = $this->getChartAreaWidth() / count($this->data);
+        $bar_gap = 7;
 
-        foreach ($this->data as $key => $data) {
-            $startY = $data['value'] / $max_y_position * $this->height;
-            imagefilledrectangle($this->canvas,  $key * $width, $this->height - $startY, $key * $width + $width, $this->height, $this->getRandomColor());
+        foreach ($this->data as $index => $data) {
+            $startY = $data['value'] / $max_y_position * $this->getChartAreaHeight();
+            $startX = ($this->padding['x'] + $index * $width);
+
+            imagefilledrectangle(
+                $this->canvas,
+                $startX + $bar_gap,
+                $this->getCanvasBottom() - $startY,
+                ($startX + $width) - $bar_gap,
+                $this->getCanvasBottom(),
+                $this->getRandomColor()
+            );
+
+            // draw X axis label
+            $letter_width = imagefontwidth(2);
+            $letter_height = imagefontheight(2);
+            $text_width = strlen($data['name']) * $letter_width;
+            imagestring(
+                $this->canvas,
+                2,
+                ($startX + $bar_gap) + ($width / 2 - $bar_gap) - ($text_width / 2),
+                $this->getCanvasBottom() + ($letter_height / 2),
+                $data['name'],
+                $this->colors['black']
+            );
         }
 
-        imageline($this->canvas, 10, 10, 10, $this->height - 10, $this->colors['black']);
+        // draw Y axis
+        imageline($this->canvas, $this->padding['x'], $this->padding['y'], $this->padding['x'], $this->getCanvasBottom(), $this->colors['black']);
+        $height_per_step = $this->getChartAreaHeight() / (count($this->y_label) - 1);
+
+        $text_height = imagefontheight(4);
+        foreach ($this->y_label as $index => $label) {
+            imagestring(
+                $this->canvas,
+                4,
+                10,
+                ($this->getCanvasBottom() - ($index * $height_per_step)) - ($text_height / 2),
+                $label,
+                $this->colors['black']
+            );
+        }
+
+        // draw X axis
+        imageline(
+            $this->canvas,
+            $this->padding['x'],
+            $this->getCanvasBottom(),
+            $this->width - $this->padding['x'],
+            $this->getCanvasBottom(),
+            $this->colors['black']
+        );
 
         header('Content-Type: image/jpeg');
         imagejpeg($this->canvas);
