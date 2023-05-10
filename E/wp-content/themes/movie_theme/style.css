@@ -27,7 +27,7 @@ main .title {
   margin-bottom: 1rem;
 }
 
-.search-area {
+.search-area form {
   display: flex;
   height: 40px;
 }
