@@ -2,6 +2,10 @@
 
 <main>
     <div class="container">
+        <?= do_shortcode('[speedtest_calendar]') ?>
+    </div>
+
+    <div class="container app-container">
         <h1 class="title">Movie List</h1>
         <div class="search-area">
             <form method="GET" autocomplete="off">

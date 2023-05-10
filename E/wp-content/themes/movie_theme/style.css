@@ -50,7 +50,7 @@ main .title {
   height: 100%;
 }
 
-main .container {
+main .app-container {
   margin-top: 3rem;
   margin-bottom: 3rem;
   display: flex;
