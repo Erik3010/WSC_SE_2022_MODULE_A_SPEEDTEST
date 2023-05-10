@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Plugin Name: Whatsapp Widget
+ * Plugin Name: E2. Whatsapp Widget
  * Author: Erik
  * Version: 1.0
  */

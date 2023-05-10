@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Plugin Name: Get Movie Data
+ * Plugin Name: E5. Get Movie Data
  * Author: Erik
  * Version: 1.0
  */
