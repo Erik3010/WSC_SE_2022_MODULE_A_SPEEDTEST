@@ -12,7 +12,10 @@ class CurrencyExchangeRateWidget extends WP_Widget
         $file_path = plugin_dir_path(__FILE__) . 'usd.json';
         $currencies = json_decode(@file_get_contents($file_path)) ?? [];
 
-        foreach ($currencies as $code => $currency) { ?>
+        echo $args['before_widget'] ?>
+
+        <?php
+        foreach ($currencies as $code => $currency) {  ?>
             <style>
                 .widget-rate-container {
                     margin-bottom: .75rem;
@@ -31,7 +34,8 @@ class CurrencyExchangeRateWidget extends WP_Widget
                     <h5 class="widget-rate-heading"><?= $currency->rate ?></h5>
                 </div>
             </div>
-<?php }
+<?php   }
+        echo $args['after_widget'];
     }
 
     public function form($instance)
