@@ -83,6 +83,14 @@
             wp_reset_postdata()  ?>
         </div>
     </div>
+
+    <aside>
+        <?php if (is_active_sidebar('sidebar-widget')) : ?>
+            <div class="sidebar-widget">
+                <?= dynamic_sidebar('sidebar-widget'); ?>
+            </div>
+        <?php endif; ?>
+    </aside>
 </main>
 
 <?= get_footer() ?>

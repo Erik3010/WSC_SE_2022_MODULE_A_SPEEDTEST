@@ -13,13 +13,22 @@ class CurrencyExchangeRateWidget extends WP_Widget
         $currencies = json_decode(@file_get_contents($file_path)) ?? [];
 
         foreach ($currencies as $code => $currency) { ?>
-            <div>
-                <h1><?= $currency->code ?></h1>
-                <p><?= $currency->name ?></p>
+            <style>
+                .widget-rate-container {
+                    margin-bottom: .75rem;
+                }
+
+                .widget-rate-heading {
+                    margin: 0;
+                }
+            </style>
+
+            <div class="widget-rate-container">
+                <h4 class="widget-rate-heading"><?= $currency->name ?> (<?= $currency->code ?>)</h4>
 
                 <div class="rate-container">
                     <small>Rate</small>
-                    <h2><?= $currency->rate ?></h2>
+                    <h5 class="widget-rate-heading"><?= $currency->rate ?></h5>
                 </div>
             </div>
 <?php }
