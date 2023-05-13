@@ -6,13 +6,31 @@
  * Author: Erik
  */
 
-add_action('admin_menu', function () {
-    add_menu_page('Post Calendar', 'Post Calendar', 'manage_options', 'post_calendar', function () {
-        $date = date('Y-m');
-        $timestamp = strtotime($date);
+$posts = get_posts(['m' => date('Ym')]);
+$base_date = date('Y-m');
+$timestamp = strtotime($base_date);
 
+function getPosts($date)
+{
+    global $posts, $base_date;
+    return array_filter($posts, function ($post) use ($base_date, $date) {
+        return date('Y-m-d', strtotime($post->post_date)) === date('Y-m-d', strtotime("$base_date-$date"));
+    });
+}
+
+function getPostsTime($posts)
+{
+    return join("\n", array_map(function ($post) {
+        return $post->post_date;
+    }, $posts));
+}
+
+add_action('admin_menu', function () use ($timestamp) {
+    add_menu_page('Post Calendar', 'Post Calendar', 'manage_options', 'post_calendar', function () use ($timestamp) {
         $first_day_in_month = date('N', $timestamp);
         $total_days_in_month = date('t', $timestamp);
+
+        $days_in_first_week = 7 - ($first_day_in_month - 1);
 ?>
         <style>
             .calendar table {
@@ -23,7 +41,7 @@ add_action('admin_menu', function () {
             }
 
             .calendar thead {
-                background: rgba(0, 110, 0, 0.075);
+                background: rgba(0, 0, 0, 0.075);
             }
 
             .calendar table,
@@ -55,14 +73,31 @@ add_action('admin_menu', function () {
                 </thead>
                 <tbody>
                     <tr>
-                        <td>1</td>
-                        <td>2</td>
-                        <td>3</td>
-                        <td>4</td>
-                        <td>5</td>
-                        <td>6</td>
-                        <td>7</td>
+                        <?php if ($first_day_in_month - 1 > 0) : ?>
+                            <td colspan="<?= $first_day_in_month - 1 ?>"></td>
+                        <?php endif ?>
+                        <?php for ($i = 0; $i < $days_in_first_week; $i++) : ?>
+                            <td><?= $i + 1 ?></td>
+                        <?php endfor; ?>
                     </tr>
+                    <?php for ($i = 0; $i < ceil((($total_days_in_month - $days_in_first_week) / 7)); $i++) : ?>
+                        <tr>
+                            <?php for ($j = 0; $j < 7; $j++) :
+                                $date = ($days_in_first_week + 1) + ($i * 7) + $j ?>
+                                <td>
+                                    <?php
+                                    $posts_in_date = getPosts($date);
+                                    if ($posts_in_date) :
+                                        $path = home_url(date('Y') . '/' . date('m') . '/' . $date);
+                                    ?>
+                                        <a href="<?= $path ?>" title="<?= getPostsTime($posts_in_date) ?>"><?= $date > $total_days_in_month ? '' : $date ?></a>
+                                    <?php else : ?>
+                                        <?= $date > $total_days_in_month ? '' : $date ?>
+                                    <?php endif ?>
+                                </td>
+                            <?php endfor ?>
+                        </tr>
+                    <?php endfor ?>
                 </tbody>
             </table>
         </div>
