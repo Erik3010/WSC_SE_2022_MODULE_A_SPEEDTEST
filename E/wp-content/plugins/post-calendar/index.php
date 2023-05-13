@@ -25,8 +25,8 @@ function getPostsTime($posts)
     }, $posts));
 }
 
-add_action('admin_menu', function () use ($timestamp) {
-    add_menu_page('Post Calendar', 'Post Calendar', 'manage_options', 'post_calendar', function () use ($timestamp) {
+add_action('admin_menu', function () use ($base_date, $timestamp) {
+    add_menu_page('Post Calendar', 'Post Calendar', 'manage_options', 'post_calendar', function () use ($base_date, $timestamp) {
         $first_day_in_month = date('N', $timestamp);
         $total_days_in_month = date('t', $timestamp);
 
@@ -83,16 +83,18 @@ add_action('admin_menu', function () use ($timestamp) {
                     <?php for ($i = 0; $i < ceil((($total_days_in_month - $days_in_first_week) / 7)); $i++) : ?>
                         <tr>
                             <?php for ($j = 0; $j < 7; $j++) :
-                                $date = ($days_in_first_week + 1) + ($i * 7) + $j ?>
+                                $date = ($days_in_first_week + 1) + ($i * 7) + $j;
+                                $display_date = $date > $total_days_in_month ? '' : $date ?>
                                 <td>
                                     <?php
                                     $posts_in_date = getPosts($date);
                                     if ($posts_in_date) :
-                                        $path = home_url(date('Y') . '/' . date('m') . '/' . $date);
+                                        $ts = strtotime("$base_date-$date");
+                                        $archive_permalink = home_url(date('Y', $ts) . '/' . date('m', $ts) . '/' . date('d', $ts));
                                     ?>
-                                        <a href="<?= $path ?>" title="<?= getPostsTime($posts_in_date) ?>"><?= $date > $total_days_in_month ? '' : $date ?></a>
+                                        <a href="<?= $archive_permalink ?>" title="<?= getPostsTime($posts_in_date) ?>"><?= $display_date ?></a>
                                     <?php else : ?>
-                                        <?= $date > $total_days_in_month ? '' : $date ?>
+                                        <?= $display_date ?>
                                     <?php endif ?>
                                 </td>
                             <?php endfor ?>
