@@ -3,7 +3,8 @@
   padding: 0;
   box-sizing: border-box;
   outline: none;
-  cursor: url("./cursor.png"), none;
+  cursor: none;
+  /* cursor: url("./cursor.png"), none; */
 }
 
 html,
@@ -21,19 +22,27 @@ body,
   position: relative;
 }
 
+.cursor {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: #000;
+  clip-path: polygon(0 0, 100% 0, 37% 37%, 0 100%);
+}
+
 .circle {
   position: absolute;
   border-radius: 100%;
-  background: rgba(213, 213, 213, 0.5);
-  animation: animate 0.3s ease;
+  background: rgba(0, 0, 0, 0.5);
+  animation: animate 0.3s;
 }
 
 @keyframes animate {
-  0%,
-  100% {
+  from {
     transform: scale(0);
   }
-  50% {
+  to {
     transform: scale(1);
+    opacity: 0;
   }
 }

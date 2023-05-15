@@ -1,12 +1,14 @@
 const map = {
-  a: "do",
-  s: "re",
-  d: "mi",
-  f: "fa",
-  j: "sol",
-  k: "la",
-  l: "si",
+  a: "C",
+  s: "D",
+  d: "E",
+  f: "F",
+  j: "G",
+  k: "A",
+  l: "B",
 };
+
+const piano = Synth.createInstrument("piano");
 
 window.addEventListener("keydown", (event) => {
   const { key } = event;
@@ -16,13 +18,12 @@ window.addEventListener("keydown", (event) => {
 
   const soundFile = `${map[normalizedKey]}.mp3`;
   const keyElement = document.querySelector(
-    `.note[data-tone=${map[normalizedKey]}]`
+    `.note[data-note=${map[normalizedKey]}]`
   );
 
   keyElement.classList.add("active");
 
-  const audio = new Audio(`./sounds/${soundFile}`);
-  audio.play();
+  piano.play(map[normalizedKey], 3, 2);
 });
 
 window.addEventListener("keyup", (event) => {
@@ -32,7 +33,7 @@ window.addEventListener("keyup", (event) => {
   if (!Object.keys(map).includes(normalizedKey)) return;
 
   const keyElement = document.querySelector(
-    `.note[data-tone=${map[normalizedKey]}]`
+    `.note[data-note=${map[normalizedKey]}]`
   );
   keyElement.classList.remove("active");
 });

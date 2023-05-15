@@ -48,10 +48,12 @@ body {
   justify-content: flex-end;
   align-items: center;
   padding-bottom: 0.75rem;
+  transition: box-shadow 0.2s;
 }
 
 .note.active {
-  background: #ccc;
+  /* background: #ccc; */
+  box-shadow: inset 6px 0 10px 0 rgba(0, 0, 0, 0.3), inset -6px 0 10px 0 rgba(0, 0, 0, 0.3);
 }
 
 .note-container > .note + .note:after {

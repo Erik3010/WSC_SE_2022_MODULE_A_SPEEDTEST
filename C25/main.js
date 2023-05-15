@@ -1,19 +1,28 @@
-const width = 50;
-const height = 50;
+const width = 80;
+const height = 80;
 
-window.addEventListener("click", (event) => {
-  const { clientX, clientY } = event;
+const cursor = document.querySelector(".cursor");
 
-  const element = document.createElement("div");
-  element.classList.add("circle");
+const handleCursor = ({ clientX, clientY }) => {
+  cursor.style.top = `${clientY}px`;
+  cursor.style.left = `${clientX}px`;
+};
 
-  element.style.width = `${width}px`;
-  element.style.height = `${height}px`;
+const handleCursorClick = ({ clientX, clientY }) => {
+  const circle = document.createElement("div");
 
-  element.style.top = `${clientY - height / 2}px`;
-  element.style.left = `${clientX - width / 2}px`;
+  circle.classList.add("circle");
 
-  element.addEventListener("animationend", () => element.remove());
+  circle.style.width = `${width}px`;
+  circle.style.height = `${height}px`;
 
-  document.body.appendChild(element);
-});
+  circle.style.top = `${clientY - height / 2}px`;
+  circle.style.left = `${clientX - width / 2}px`;
+
+  circle.addEventListener("animationend", () => circle.remove());
+
+  document.body.appendChild(circle);
+};
+
+window.addEventListener("mousemove", handleCursor);
+window.addEventListener("click", handleCursorClick);
