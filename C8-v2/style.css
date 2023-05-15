@@ -1,0 +1,44 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Arial", sans-serif;
+}
+
+html, body {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.firework-container {
+  width: 800px;
+  height: 500px;
+  background: #000;
+  position: relative;
+}
+
+.firework {
+  position: absolute;
+  background: url("./firework_sprites.png") left center;
+  background-size: cover;
+  background-position: 0 0;
+  width: 90px;
+  height: 90px;
+  animation: sprite 1.5s steps(25);
+}
+
+.firework-inner {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 169, 244, 0.5);
+  mix-blend-mode: multiply;
+}
+
+@keyframes sprite {
+  to {
+    background-position: -2250px 0;
+  }
+}
