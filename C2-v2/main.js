@@ -11,8 +11,9 @@ const updateSpotlight = ({ x, y }) => {
   spotlight.style.left = `${x - spotlightSize / 2}px`;
 };
 
-const handleMouseMove = ({ clientX, clientY }) => {
+const handleMouseMove = (event) => {
   event.stopPropagation();
+  const { clientX, clientY } = event;
   const { top, left } = spotlightContainer.getBoundingClientRect();
 
   updateSpotlight({ x: clientX - left, y: clientY - top });
