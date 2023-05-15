@@ -2,48 +2,46 @@ const editor = document.querySelector("#markdown-editor");
 const preview = document.querySelector("#preview");
 
 const parseMarkdown = (value) => {
-  let result = "";
+  let result = value;
 
-  value.split("\n").forEach((line) => {
-    let string = line;
+  // horizontal rule
+  result = result.replace(/---/g, "<hr>");
 
-    if (/#{6} (.*)/g.test(string)) {
-      string = string.replace(/#{6} (.*)/g, "<h6>$1</h6>");
-    } else if (/#{5} (.*)/g.test(string)) {
-      string = string.replace(/#{5} (.*)/g, "<h5>$1</h5>");
-    } else if (/#{4} (.*)/g.test(string)) {
-      string = string.replace(/#{4} (.*)/g, "<h4>$1</h4>");
-    } else if (/#{3} (.*)/g.test(string)) {
-      string = string.replace(/#{3} (.*)/g, "<h3>$1</h3>");
-    } else if (/#{2} (.*)/g.test(string)) {
-      string = string.replace(/#{2} (.*)/g, "<h2>$1</h2>");
-    } else if (/#{1} (.*)/g.test(string)) {
-      string = string.replace(/#{1} (.*)/g, "<h1>$1</h1>");
-    } else if (/\*\*\s?([^\n]+)\*\*/g.test(string)) {
-      string = string.replace(/\*\*\s?([^\n]+)\*\*/g, "<b>$1</b>");
-    } else if (/^\s*---\s*$/g.test(string)) {
-      string = string.replace(/^\s*---\s*$/g, "<hr>");
-    } else if (/^\s*-\s(.*)$/gm.test(string)) {
-      const matches = string.match(/^\s*-\s(.*)$/gm);
-      console.log(matches.join("|"));
-    } else if (/!\[([^\n]+)\] ?\(([^\n]+)\)/g.test(string)) {
-      string = string.replace(
-        /!\[([^\n]+)\] ?\(([^\n]+)\)/g,
-        "<img src='$2' alt='$1'>"
-      );
-    } else if (/\[([^\n]+)\] ?\(([^\n]+)\)/g.test(string)) {
-      string = string.replace(
-        /\[([^\n]+)\] ?\(([^\n]+)\)/g,
-        "<a href='$2'>$1</a>"
-      );
-    } else if (/([^\n]+\n?)/g.test(string)) {
-      string = `<p>${string}</p>`;
-    } else {
-      string = "<br>";
-    }
+  result = result.replace(/^\s*\n\-/gm, "<ul>\n-");
+  result = result.replace(/^(\- .+)\s*\n([^\-])/gm, "$1\n</ul>\n\n$2");
+  result = result.replace(/^\- (.+)/gm, "<li>$1</li>");
 
-    result += string;
-  });
+  // Replace line breaks
+  // result = result.replace(/\n/g, "</p><p>");
+  // result = "<p>" + result + "</p>";
+  // result = result.replace(/\n{2,}/g, "</p><p>");
+  // result = result.replace(/([^>\r\n]?)(\r\n|\n\r|\r|\n)/g, "$1<br>");
+
+  // heading
+  result = result.replace(/#{6} (.+)/g, "<h6>$1</h6>");
+  result = result.replace(/#{5} (.+)/g, "<h5>$1</h5>");
+  result = result.replace(/#{4} (.+)/g, "<h4>$1</h4>");
+  result = result.replace(/#{3} (.+)/g, "<h3>$1</h3>");
+  result = result.replace(/#{2} (.+)/g, "<h2>$1</h2>");
+  result = result.replace(/#{1} (.+)/g, "<h1>$1</h1>");
+
+  // bold
+  result = result.replace(/\*\*\s?([^\n]+)\*\*/g, "<b>$1</b>");
+
+  // image
+  result = result.replace(
+    /!\[([^\n]+)\] ?\(([^\n]+)\)/g,
+    "<img src='$2' alt='$1'>"
+  );
+
+  // link
+  result = result.replace(/\[([^\n]+)\] ?\(([^\n]+)\)/g, "<a href='$2'>$1</a>");
+
+  // paragraph and line break
+  result = result.replace(/(.+)(\r\n|\r|\n)?/g, "<p>$1</p>");
+  // result = `<p>${result}</p>`;
+  // result = result.replace(/(\r\n|\r|\n)/g, "<br>");
+  // result = result.replace(/^\s*(\n)?(.+)/g, "<p>$1</p>");
 
   return result;
 };
@@ -51,8 +49,6 @@ const parseMarkdown = (value) => {
 const handleEditorInput = () => {
   const result = parseMarkdown(editor.value);
   preview.innerHTML = result;
-
-  //   console.log(result);
 };
 
 editor.addEventListener("input", handleEditorInput);
