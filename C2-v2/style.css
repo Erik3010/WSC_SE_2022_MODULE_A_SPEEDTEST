@@ -1,0 +1,30 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Arial", sans-serif;
+}
+
+#app {
+  padding: 1rem;
+}
+
+img {
+  height: 500px;
+}
+
+.spotlight-container {
+  position: relative;
+  display: inline-block;
+  inset: 0;
+}
+
+.spotlight {
+  position: absolute;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  filter: blur(4px);
+  aspect-ratio: 1;
+}
+
