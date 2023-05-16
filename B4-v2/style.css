@@ -16,26 +16,29 @@
   z-index: 1;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  background-image: radial-gradient(circle at 60px 60px, red 3%, transparent 3%),
-    radial-gradient(circle at 70px 70px, red 3%, transparent 3%),
-    radial-gradient(circle at 65px 90px, red 3%, transparent 3%),
-    radial-gradient(circle at 90px 95px, red 3%, transparent 3%),
-    radial-gradient(circle at 135px 90px, red 3%, transparent 3%),
-    radial-gradient(circle at 170px 93px, red 3%, transparent 3%),
-    radial-gradient(circle at 170px 60px, red 3%, transparent 3%),
-    radial-gradient(circle at 140px 58px, red 3%, transparent 3%),
-    radial-gradient(circle at 100px 65px, red 3%, transparent 3%);
-  /* animation: animate 0.3s ease forwards; */
+  background-size: 0;
+  background-image: radial-gradient(circle, #ff598c 45%, transparent 45%), 
+    radial-gradient(circle, #ff598c 45%, transparent 45%), 
+    radial-gradient(circle, #ff598c 45%, transparent 45%), 
+    radial-gradient(circle, #ff598c 45%, transparent 45%),
+    radial-gradient(circle, #ff598c 45%, transparent 45%),
+    radial-gradient(circle, #ff598c 45%, transparent 45%),
+    radial-gradient(circle, #ff598c 45%, transparent 45%),
+    radial-gradient(circle, #ff598c 45%, transparent 45%),
+    radial-gradient(circle, #ff598c 45%, transparent 45%);
 }
 
-.particle-btn:focus::after {
-  animation: animate 2s ease forwards;
+.particle-btn:active::after {
+  animation: animate 0.8s ease;
 }
 
 @keyframes animate {
+  from {
+    background-size: 18px 18px, 12px 12px, 18px 18px, 12px 12px, 12px 12px, 18px 18px, 12px 12px, 12px 12px, 12px 12px;
+    background-position: 50px 50px, 50px 70px, 50px 80px, 80px 80px, 140px 90px, 160px 80px, 160px 50px, 120px 60px, 90px 60px;
+  }
   to {
-    background-position: -30px -30px, -50px 0px, -30px 30px, -10px 30px, 15px 40px, 30px 30px, 20px -35px, 10px -20px,
-      -25px -45px;
-    /* background-size: 10% 10%, 5% 5%, 3% 3%, 10% 10%; */
+    background-size: 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+    background-position: 10px 10px, 20px 70px, 20px 110px, 75px 120px, 155px 115px, 220px 120px, 210px 10px, 130px 25px, 60px 20px;
   }
 }
