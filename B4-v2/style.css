@@ -1,0 +1,41 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Arial", sans-serif;
+}
+
+.particle-btn::after {
+  content: "";
+  position: absolute;
+  left: -50px;
+  top: -50px;
+  width: calc(100% + 100px);
+  height: calc(100% + 100px);
+  z-index: 1;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-image: radial-gradient(circle at 60px 60px, red 3%, transparent 3%),
+    radial-gradient(circle at 70px 70px, red 3%, transparent 3%),
+    radial-gradient(circle at 65px 90px, red 3%, transparent 3%),
+    radial-gradient(circle at 90px 95px, red 3%, transparent 3%),
+    radial-gradient(circle at 135px 90px, red 3%, transparent 3%),
+    radial-gradient(circle at 170px 93px, red 3%, transparent 3%),
+    radial-gradient(circle at 170px 60px, red 3%, transparent 3%),
+    radial-gradient(circle at 140px 58px, red 3%, transparent 3%),
+    radial-gradient(circle at 100px 65px, red 3%, transparent 3%);
+  /* animation: animate 0.3s ease forwards; */
+}
+
+.particle-btn:focus::after {
+  animation: animate 2s ease forwards;
+}
+
+@keyframes animate {
+  to {
+    background-position: -30px -30px, -50px 0px, -30px 30px, -10px 30px, 15px 40px, 30px 30px, 20px -35px, 10px -20px,
+      -25px -45px;
+    /* background-size: 10% 10%, 5% 5%, 3% 3%, 10% 10%; */
+  }
+}
