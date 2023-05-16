@@ -1,0 +1,55 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  font-family: "Arial", sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.marquee-container {
+  display: inline-block;
+  width: 560px;
+  height: 70px;
+  background: #2c2c2c;
+  color: #fff;
+  font-size: 3rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.125rem;
+  padding: 0.5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.marquee {
+  display: flex;
+  position: absolute;
+  animation: animate 8s linear infinite;
+  left: 100%;
+}
+
+.marquee:nth-child(2) {
+  animation-delay: 4s;
+}
+
+.marquee span + span {
+  margin-left: 1rem;
+}
+
+@keyframes animate {
+  from {
+    left: 100%;
+  }
+  to {
+    left: -180%;
+  }
+}
