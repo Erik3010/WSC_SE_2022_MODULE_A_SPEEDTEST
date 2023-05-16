@@ -5,11 +5,12 @@ const parseMarkdown = (value) => {
   let result = value;
 
   // horizontal rule
-  result = result.replace(/---/g, "<hr>");
 
   result = result.replace(/^\s*\n\-/gm, "<ul>\n-");
   result = result.replace(/^(\- .+)\s*\n([^\-])/gm, "$1\n</ul>\n\n$2");
   result = result.replace(/^\- (.+)/gm, "<li>$1</li>");
+
+  result = result.replace(/---/g, "<hr>");
 
   // Replace line breaks
   // result = result.replace(/\n/g, "</p><p>");
